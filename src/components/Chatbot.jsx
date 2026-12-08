@@ -2,7 +2,12 @@
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send, RefreshCw, ChevronUp, FileText, Sparkles } from 'lucide-react';
+import { MessageSquare, X, Send, RefreshCw, FileText, Sparkles } from 'lucide-react';
+
+const WELCOME_MESSAGE = {
+  role: 'model',
+  content: "Hi! I'm Uzoma's AI Agent representation. Feel free to ask me anything about my web development experience, projects, or how to contact me!",
+};
 
 const SUGGESTIONS = [
   "What is your core tech stack?",
@@ -13,59 +18,60 @@ const SUGGESTIONS = [
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    { role: 'model', content: "Hi! I'm Uzoma's AI Agent representation. Feel free to ask me anything about my web development experience, projects, or how to contact me!" }
-  ]);
+  const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [input, setInput] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [pendingMessage, setPendingMessage] = useState(null);
+  const requestPendingRef = useRef(false);
   const messagesEndRef = useRef(null);
+  const isLoading = Boolean(pendingMessage && !pendingMessage.failed);
+  const displayedMessages = pendingMessage
+    ? [...messages, { role: 'user', content: pendingMessage.text }]
+    : messages;
 
   // Auto scroll to bottom of chat
   useEffect(() => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isLoading]);
+  }, [isOpen, messages, pendingMessage]);
 
   const handleSend = async (textToSend) => {
-    const text = textToSend || input;
-    if (!text.trim()) return;
+    const text = (textToSend ?? input).trim();
+    if (!text || requestPendingRef.current) return;
 
-    if (!textToSend) setInput('');
-    setIsLoading(true);
-
-    // Add user message to state
-    const updatedMessages = [...messages, { role: 'user', content: text }];
-    setMessages(updatedMessages);
+    requestPendingRef.current = true;
+    setPendingMessage({ text, failed: false });
+    if (textToSend === undefined) setInput('');
 
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          history: updatedMessages.slice(1, -1), // skip first greeting and last user message (which is passed as message)
+          history: messages.slice(1),
           message: text
         })
       });
 
-      const data = await response.json();
-      if (response.ok && data.reply) {
-        setMessages(prev => [...prev, { role: 'model', content: data.reply }]);
-      } else {
-        setMessages(prev => [...prev, { role: 'model', content: "I'm experiencing a minor system disruption. Feel free to download my CV or check my contact section below!" }]);
+      if (!response.ok) throw new Error('Chat request failed.');
+
+      const { reply } = await response.json();
+      if (typeof reply !== 'string' || !reply.trim()) {
+        throw new Error('Chat response was empty.');
       }
-    } catch (err) {
-      console.error(err);
-      setMessages(prev => [...prev, { role: 'model', content: "Connection timed out. Please verify your internet connection or check the download CV button above." }]);
+
+      setMessages(prev => [...prev, { role: 'user', content: text }, { role: 'model', content: reply }]);
+      setPendingMessage(null);
+    } catch {
+      setPendingMessage({ text, failed: true });
     } finally {
-      setIsLoading(false);
+      requestPendingRef.current = false;
     }
   };
 
   const resetChat = () => {
-    setMessages([
-      { role: 'model', content: "Hi! I'm Uzoma's AI Agent representation. Feel free to ask me anything about my web development experience, projects, or how to contact me!" }
-    ]);
+    setMessages([WELCOME_MESSAGE]);
+    setPendingMessage(null);
   };
 
   return (
@@ -88,7 +94,7 @@ export default function Chatbot() {
 
       {/* Chat Window Panel */}
       {isOpen && (
-        <div className="w-[360px] sm:w-[400px] h-[520px] bg-slate-900/95 dark:bg-[#0f0f0f]/95 backdrop-blur-md border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col transition-all duration-300 ease-out origin-bottom-right">
+        <div className="w-[360px] max-w-[calc(100vw-3rem)] sm:w-[400px] h-[520px] bg-slate-900/95 dark:bg-[#0f0f0f]/95 backdrop-blur-md border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col transition-all duration-300 ease-out origin-bottom-right">
           
           {/* Header */}
           <div className="p-4 border-b border-white/10 flex justify-between items-center bg-slate-800/50">
@@ -100,16 +106,17 @@ export default function Chatbot() {
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-slate-900"></span>
               </div>
               <div>
-                <h4 className="text-sm font-bold uppercase tracking-wide text-white">Uzoma's Co-Pilot</h4>
+                <h4 className="text-sm font-bold uppercase tracking-wide text-white">Uzoma&apos;s Co-Pilot</h4>
                 <p className="text-[10px] font-mono text-green-400 uppercase tracking-widest animate-pulse">Agent Active 24/7</p>
               </div>
             </div>
             
             <div className="flex items-center gap-2">
               <button 
-                onClick={resetChat} 
+                onClick={resetChat}
+                disabled={isLoading}
                 title="Reset Chat"
-                className="text-slate-400 hover:text-white p-1.5 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-white p-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw size={16} />
               </button>
@@ -125,7 +132,7 @@ export default function Chatbot() {
 
           {/* Messages Scrolling Body */}
           <div className="flex-grow overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-white/10">
-            {messages.map((msg, index) => (
+            {displayedMessages.map((msg, index) => (
               <div 
                 key={index} 
                 className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
@@ -145,28 +152,14 @@ export default function Chatbot() {
               </div>
             ))}
 
-            {/* Loading / Typing indicator */}
-            {isLoading && (
-              <div className="flex flex-col items-start">
-                <div className="bg-white/5 border border-white/10 text-slate-400 px-4 py-3 text-xs flex items-center gap-2 font-mono">
-                  <div className="flex gap-1">
-                    <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-                    <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-                    <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
-                  </div>
-                  <span>Drafting transmission...</span>
-                </div>
-              </div>
-            )}
-            
             <div ref={messagesEndRef} />
           </div>
 
           {/* Chat Control Footer (Suggestions & Input) */}
           <div className="p-4 border-t border-white/10 bg-slate-900">
             
-            {/* Quick Suggestions (Only show when not loading and input is empty) */}
-            {!isLoading && messages.length === 1 && (
+            {/* Quick Suggestions */}
+            {!pendingMessage && messages.length === 1 && (
               <div className="mb-4">
                 <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest mb-2">Suggested Inquiries:</p>
                 <div className="flex flex-wrap gap-2">
@@ -183,6 +176,32 @@ export default function Chatbot() {
               </div>
             )}
 
+            <div role="status">
+              {isLoading && (
+                <div className="mb-3 flex items-center gap-2 text-xs text-slate-300 font-mono">
+                  <div aria-hidden="true" className="flex gap-1">
+                    <span className="w-1.5 h-1.5 bg-blue-500 rounded-full motion-safe:animate-bounce" />
+                    <span className="w-1.5 h-1.5 bg-blue-500 rounded-full motion-safe:animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-1.5 h-1.5 bg-blue-500 rounded-full motion-safe:animate-bounce" style={{ animationDelay: '300ms' }} />
+                  </div>
+                  <span>Drafting reply…</span>
+                </div>
+              )}
+            </div>
+
+            {pendingMessage?.failed && (
+              <div className="mb-3 flex items-center gap-3 text-xs font-mono text-slate-300">
+                <p role="alert">Couldn&apos;t get a reply.</p>
+                <button
+                  type="button"
+                  onClick={() => handleSend(pendingMessage.text)}
+                  className="text-blue-400 hover:text-blue-300 underline cursor-pointer"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
             {/* Input Form */}
             <form 
               onSubmit={(e) => { e.preventDefault(); handleSend(); }}
@@ -194,10 +213,11 @@ export default function Chatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about projects, stack, or experience..."
                 disabled={isLoading}
-                className="flex-grow bg-white/5 border border-white/10 px-4 py-3 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:bg-white/10 transition-colors font-mono disabled:opacity-50"
+                className="min-w-0 flex-grow bg-white/5 border border-white/10 px-4 py-3 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:bg-white/10 transition-colors font-mono disabled:opacity-50"
               />
               <button
                 type="submit"
+                aria-label="Send message"
                 disabled={isLoading || !input.trim()}
                 className="bg-blue-600 hover:bg-blue-700 disabled:bg-white/10 text-white p-3 transition-colors disabled:cursor-not-allowed cursor-pointer"
               >

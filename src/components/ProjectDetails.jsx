@@ -23,11 +23,14 @@ export default function ProjectDetail({ project, onClose, onNext }) {
     <div className="min-h-screen bg-slate-50 dark:bg-[#121212] text-slate-900 dark:text-white selection:bg-blue-600 selection:text-white pb-20 animate-in fade-in slide-in-from-bottom-4 duration-500 absolute top-0 left-0 w-full z-100 font-sans transition-colors">
        
        {/* 1. Top Bar Navigation */}
-       <div className="w-full px-6 lg:px-12 py-6 flex justify-between items-center border-b border-slate-200 dark:border-white/10 bg-slate-50/95 dark:bg-[#121212]/95 backdrop-blur-sm sticky top-0 z-50 transition-colors">
-          <div className="font-mono text-[10px] md:text-xs tracking-widest text-slate-500 uppercase flex items-center gap-2">
-             <span className="text-blue-600">SYSTEM</span> / PROJECTS / <span className="text-slate-900 dark:text-white">{project.title}</span>
+       <div className="w-full px-6 lg:px-12 py-6 flex justify-between items-center gap-4 border-b border-slate-200 dark:border-white/10 bg-slate-50/95 dark:bg-[#121212]/95 backdrop-blur-sm sticky top-0 z-50 transition-colors">
+          <div className="min-w-0 flex-1 font-mono text-[10px] md:text-xs tracking-widest text-slate-500 uppercase flex items-center gap-2">
+             <span className="shrink-0 whitespace-nowrap">
+                <span className="text-blue-600">SYSTEM</span> / PROJECTS /
+             </span>
+             <span className="truncate text-slate-900 dark:text-white">{project.title}</span>
           </div>
-          <button onClick={onClose} className="group flex items-center gap-3 text-[10px] md:text-xs font-bold tracking-widest uppercase hover:text-blue-600 dark:hover:text-white transition-colors text-slate-500 dark:text-slate-400 font-mono">
+          <button onClick={onClose} className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] md:text-xs font-bold tracking-widest uppercase hover:text-blue-600 dark:hover:text-white transition-colors text-slate-500 dark:text-slate-400 font-mono">
              &lt; RETURN <span className="hidden md:inline-block border border-slate-300 dark:border-white/20 px-1 py-0.5 text-[9px] text-slate-500 group-hover:border-blue-600 group-hover:text-blue-600 transition-colors">ESC</span>
           </button>
        </div>

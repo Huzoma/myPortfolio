@@ -7,9 +7,9 @@ import { profileMarkdown } from '@/lib/profile';
 
 export async function POST(req) {
   try {
-    const { history, message } = await req.json();
+    const { history, message } = (await req.json().catch(() => null)) ?? {};
 
-    if (!message) {
+    if (typeof message !== 'string' || !message.trim()) {
       return NextResponse.json({ error: 'Message parameter is required.' }, { status: 400 });
     }
 
@@ -22,14 +22,11 @@ export async function POST(req) {
     }
 
     // 3. Call Gemini Chat
-    const reply = await generateChatResponse(history || [], message, profileMarkdown, currentProjects);
+    const reply = await generateChatResponse(history, message, profileMarkdown, currentProjects);
 
     return NextResponse.json({ reply });
   } catch (error) {
     console.error('Chat endpoint error:', error);
-    return NextResponse.json({ 
-      error: 'Failed to process chat response', 
-      details: error.message 
-    }, { status: 500 });
+    return NextResponse.json({ error: 'Could not get a reply. Please try again.' }, { status: 500 });
   }
 }

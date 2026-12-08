@@ -1,32 +1,19 @@
 // src/lib/gemini.js
 
-let GoogleGenAI;
-try {
-  GoogleGenAI = require('@google/generative-ai');
-} catch (e) {
-  // Fallback to fetch if package is not installed/loaded yet
-}
+const MODEL_NAME = 'gemini-3.5-flash-lite';
 
-const MODEL_NAME = 'gemini-2.5-flash';
-
-async function fetchGeminiDirect(prompt, systemInstruction = '') {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error('GEMINI_API_KEY is not defined in environment variables.');
-  }
-
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
+async function fetchGeminiDirect(apiKey, { contents, systemInstruction, responseMimeType }) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`;
   const response = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
     },
     body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
+      contents,
       systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined,
-      generationConfig: {
-        responseMimeType: prompt.toLowerCase().includes('json') ? 'application/json' : 'text/plain',
-      }
+      generationConfig: responseMimeType ? { responseMimeType } : undefined,
     }),
   });
 
@@ -36,8 +23,11 @@ async function fetchGeminiDirect(prompt, systemInstruction = '') {
   }
 
   const data = await response.json();
-  const textResponse = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!textResponse) {
+  const textResponse = data.candidates?.[0]?.content?.parts
+    ?.filter(part => !part.thought && typeof part.text === 'string')
+    .map(part => part.text)
+    .join('');
+  if (!textResponse?.trim()) {
     throw new Error('Empty response from Gemini API');
   }
   return textResponse;
@@ -49,36 +39,22 @@ export async function generateContent({ prompt, systemInstruction = '', jsonMode
     throw new Error('GEMINI_API_KEY environment variable is missing.');
   }
 
-  // 1. Try using the SDK if available
-  if (GoogleGenAI && GoogleGenAI.GoogleGenAI) {
-    try {
-      const genAI = new GoogleGenAI.GoogleGenAI(apiKey);
-      const model = genAI.getGenerativeModel({
-        model: MODEL_NAME,
-        systemInstruction: systemInstruction || undefined,
-      });
-
-      const result = await model.generateContent({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: jsonMode ? 'application/json' : 'text/plain',
-        }
-      });
-
-      return result.response.text();
-    } catch (sdkError) {
-      console.warn('SDK generation failed, falling back to direct fetch:', sdkError);
-    }
-  }
-
-  // 2. Fallback to direct fetch
-  return fetchGeminiDirect(prompt, systemInstruction);
+  return fetchGeminiDirect(apiKey, {
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    systemInstruction,
+    responseMimeType: jsonMode ? 'application/json' : 'text/plain',
+  });
 }
 
 /**
  * Handles chatbot logic with custom system instruction context.
  */
 export async function generateChatResponse(history, latestMessage, profileMarkdown, currentProjects) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY environment variable is missing.');
+  }
+
   const systemInstruction = `
 You are the personal AI Agent representing Uzoma, a Lead Frontend Engineer & Full Stack Developer, on his portfolio website.
 Your purpose is to answer recruiter queries, highlight his skills, projects, and work experience, and encourage scheduling a meeting.
@@ -101,35 +77,29 @@ Guidelines for your tone and interaction:
 5. Keep your responses concise (under 3-4 paragraphs) to fit comfortably in a chat widget.
 `;
 
-  // Format history for Gemini API
-  const apiHistory = history.map(msg => ({
-    role: msg.role === 'user' ? 'user' : 'model',
-    parts: [{ text: msg.content }]
-  }));
+  const previousMessages = Array.isArray(history) ? history : [];
+  const apiHistory = [];
+  for (const message of [...previousMessages, { role: 'user', content: latestMessage }]) {
+    const content = typeof message?.content === 'string' ? message.content.trim() : '';
+    const text = content || (typeof message?.text === 'string' ? message.text.trim() : '');
+    if (!text) continue;
 
-  // Add latest message
-  apiHistory.push({ role: 'user', parts: [{ text: latestMessage }] });
+    const role = message.role === 'assistant' ? 'model' : message.role;
+    if (role !== 'user' && role !== 'model') continue;
 
-  // Use fetch to generate content with chat context
-  const apiKey = process.env.GEMINI_API_KEY;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
-  
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: apiHistory,
-      systemInstruction: { parts: [{ text: systemInstruction }] }
-    })
-  });
+    const previousTurn = apiHistory.at(-1);
+    if (!previousTurn && role === 'model') continue;
 
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Gemini API Error: ${errorText}`);
+    if (previousTurn?.role === role) {
+      if (previousTurn.parts.at(-1).text !== text) {
+        previousTurn.parts.push({ text });
+      }
+    } else {
+      apiHistory.push({ role, parts: [{ text }] });
+    }
   }
 
-  const data = await response.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text || "I'm sorry, I couldn't generate a response. Please try again.";
+  return fetchGeminiDirect(apiKey, { contents: apiHistory, systemInstruction });
 }
 
 /**
