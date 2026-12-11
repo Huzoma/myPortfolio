@@ -144,7 +144,7 @@ export default function Chatbot() {
           </div>
 
           {/* Messages Scrolling Body */}
-          <div className="flex-grow overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-white/10">
+          <div className="grow overflow-y-auto p-4 space-y-4">
             {displayedMessages.map((msg, index) => (
               <div 
                 key={index} 
@@ -227,7 +227,7 @@ export default function Chatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about projects, stack, or experience..."
                 disabled={isLoading}
-                className="min-w-0 flex-grow bg-white/70 dark:bg-white/[0.07] border border-slate-300/80 dark:border-white/15 px-4 py-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none focus:border-blue-600 focus:bg-white/90 dark:focus:bg-white/10 transition-colors font-mono disabled:opacity-50"
+                className="min-w-0 grow bg-white/70 dark:bg-white/[0.07] border border-slate-300/80 dark:border-white/15 px-4 py-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none focus:border-blue-600 focus:bg-white/90 dark:focus:bg-white/10 transition-colors font-mono disabled:opacity-50"
               />
               <button
                 type="submit"

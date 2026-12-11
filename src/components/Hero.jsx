@@ -70,8 +70,9 @@ export default function Hero() {
                     src="/images/Profile.png" 
                     alt="Uzo Profile"
                     fill
+                    sizes="(min-width: 1024px) 512px, 100vw"
                     className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                    priority 
+                    preload 
                   />
 
                   <div className="absolute bottom-6 right-6 text-right z-20 mix-blend-difference">

@@ -128,6 +128,7 @@ export default function Home() {
 
       {selectedProject ? (
         <ProjectDetail 
+          key={selectedProject.id}
           project={selectedProject} 
           onClose={handleBack} 
           onNext={handleNextProject} 

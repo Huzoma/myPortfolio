@@ -78,19 +78,20 @@ export default function Contact() {
             <form className="space-y-8" onSubmit={handleSubmit}>
                 <div className="grid md:grid-cols-2 gap-8">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-neutral-400 font-mono">Name</label>
+                      <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-neutral-400 font-mono">Name</label>
                       <input 
+                        id="contact-name"
                         type="text" 
                         name="name" 
                         required
                         placeholder="NAME / ORG" 
-                        // FIX 3: Ensure w-full doesn't overflow by limiting max-width
                         className="w-full max-w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-4 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-blue-600 font-mono text-sm" 
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-neutral-400 font-mono">Mail</label>
+                      <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-neutral-400 font-mono">Mail</label>
                       <input 
+                        id="contact-email"
                         type="email" 
                         name="email" 
                         required
@@ -101,8 +102,9 @@ export default function Contact() {
                 </div>
                 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-neutral-400 font-mono">Message</label>
+                  <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-neutral-400 font-mono">Message</label>
                   <textarea 
+                    id="contact-message"
                     rows={6} 
                     name="message" 
                     required
@@ -111,10 +113,16 @@ export default function Contact() {
                   ></textarea>
                 </div>
 
+                {status === 'error' && (
+                  <p role="alert" className="text-xs font-mono text-red-600 dark:text-red-400 uppercase tracking-wider">
+                    Transmission failed. Check your connection and try again.
+                  </p>
+                )}
+
                 <button 
                   type="submit" 
                   disabled={status === 'submitting' || status === 'success'}
-                  className={`w-full md:w-auto font-bold uppercase tracking-widest py-4 px-8 transition-all font-mono flex items-center justify-center gap-3
+                  className={`w-full md:w-auto font-bold uppercase tracking-widest py-4 px-8 transition-all font-mono flex items-center justify-center gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2
                     ${status === 'success' 
                       ? 'bg-green-600 text-white cursor-default' 
                       : 'bg-slate-900 dark:bg-white text-white dark:text-black hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:text-white'

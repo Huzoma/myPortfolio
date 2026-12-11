@@ -36,6 +36,7 @@ export default function ProjectCard({ project, onOpen }) {
             src={project.imageCard}
             alt={project.title}
             fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             onError={() => setImageError(true)}
             className="absolute inset-0 w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500"
           />

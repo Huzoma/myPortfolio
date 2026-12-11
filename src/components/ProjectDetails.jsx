@@ -30,7 +30,11 @@ export default function ProjectDetail({ project, onClose, onNext }) {
              </span>
              <span className="truncate text-slate-900 dark:text-white">{project.title}</span>
           </div>
-          <button onClick={onClose} className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] md:text-xs font-bold tracking-widest uppercase hover:text-blue-600 dark:hover:text-white transition-colors text-slate-500 dark:text-slate-400 font-mono">
+          <button
+            type="button"
+            onClick={onClose}
+            className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] md:text-xs font-bold tracking-widest uppercase hover:text-blue-600 dark:hover:text-white transition-colors text-slate-500 dark:text-slate-400 font-mono cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
              &lt; RETURN <span className="hidden md:inline-block border border-slate-300 dark:border-white/20 px-1 py-0.5 text-[9px] text-slate-500 group-hover:border-blue-600 group-hover:text-blue-600 transition-colors">ESC</span>
           </button>
        </div>
@@ -127,6 +131,7 @@ export default function ProjectDetail({ project, onClose, onNext }) {
                        src={project.imageDetail} 
                        alt={project.title}
                        fill
+                       sizes="(min-width: 1024px) 75vw, 100vw"
                        onError={() => setImageError(true)}
                        className="absolute inset-0 w-full h-full object-contain opacity-90"
                     />
@@ -146,10 +151,11 @@ export default function ProjectDetail({ project, onClose, onNext }) {
        {/* 5. Next Project Button */}
        <div className="px-6 lg:px-20 pt-10 pb-20 flex justify-center border-t border-slate-200 dark:border-white/5 mx-6 lg:mx-20 transition-colors">
           <button 
+            type="button"
             onClick={() => onNext(project.id)}
-            className="group mt-20 bg-blue-600 text-white font-bold uppercase tracking-widest py-5 px-12 hover:bg-blue-500 transition-all flex items-center gap-4 text-xs md:text-sm font-mono"
+            className="group mt-20 bg-blue-600 text-white font-bold uppercase tracking-widest py-5 px-12 hover:bg-blue-500 transition-all flex items-center gap-4 text-xs md:text-sm font-mono cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-             Initialize Next Project <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+             Initialize Next Project <ArrowRight size={18} className="motion-safe:group-hover:translate-x-1 transition-transform" />
           </button>
        </div>
     </div>
