@@ -10,17 +10,14 @@ import Footer from '@/components/Footer';
 import ProjectDetail from '@/components/ProjectDetails';
 import AboutComingSoon from '@/components/AboutComingSoon';
 
-// IMPORT THE NEW FETCHER
-import { fetchGitHubProjects } from '@/lib/github';
-
 export default function Home() {
   const [darkMode, setDarkMode] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showAbout, setShowAbout] = useState(false);
   
-  // NEW STATE VARIABLES
-  const [projects, setProjects] = useState([]); // Holds the data
-  const [loading, setLoading] = useState(true); // Tracks if we are waiting for data
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [projectsError, setProjectsError] = useState(false);
 
   // Dark Mode Logic
   const toggleTheme = () => setDarkMode(!darkMode);
@@ -45,16 +42,25 @@ export default function Home() {
     return () => window.removeEventListener('hashchange', syncHash);
   }, []);
 
-  // NEW: LOAD DATA FROM GITHUB
-  useEffect(() => {
-    async function loadProjects() {
-      // 1. Call the function
-      const data = await fetchGitHubProjects();
-      // 2. Save data to state
-      setProjects(data);
-      // 3. Stop loading
+  const loadProjects = async () => {
+    setLoading(true);
+    setProjectsError(false);
+    try {
+      const response = await fetch('/api/projects');
+      if (!response.ok) {
+        throw new Error(`Projects API returned HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      setProjects(Array.isArray(data?.projects) ? data.projects : []);
+    } catch (error) {
+      console.warn('Failed to load projects from /api/projects:', error);
+      setProjectsError(true);
+    } finally {
       setLoading(false);
     }
+  };
+
+  useEffect(() => {
     loadProjects();
   }, []);
 
@@ -136,12 +142,25 @@ export default function Home() {
           <Hero />
           <TechStack />
           
-          {/* LOADING STATE - Shows while fetching from GitHub */}
+          {/* LOADING & RECOVERY STATES */}
           {loading ? (
-             <div className="flex justify-center py-20">
-               <span className="font-mono text-sm text-blue-600 animate-pulse uppercase tracking-widest">
+             <div role="status" className="flex justify-center py-20">
+               <span className="font-mono text-sm text-blue-600 motion-safe:animate-pulse uppercase tracking-widest">
                  Initializing System Data...
                </span>
+             </div>
+          ) : projectsError ? (
+             <div role="alert" className="flex flex-col items-center gap-4 py-20 px-6 text-center">
+               <span className="font-mono text-sm text-red-600 dark:text-red-400 uppercase tracking-widest">
+                 Unable to load project telemetry.
+               </span>
+               <button
+                 type="button"
+                 onClick={loadProjects}
+                 className="border glass-frosted glass-rim px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest hover:border-blue-600 hover:text-blue-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+               >
+                 Retry
+               </button>
              </div>
           ) : (
              /* PASS THE FETCHED PROJECTS HERE */
