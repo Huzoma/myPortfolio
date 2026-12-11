@@ -86,6 +86,17 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Liquid Glass Tokens (Light Mode) */
+  --glass-frosted-bg: rgba(248, 250, 252, 0.78);
+  --glass-frosted-fallback: rgba(248, 250, 252, 0.97);
+  --glass-frosted-border: rgba(15, 23, 42, 0.1);
+  --glass-lens-bg: rgba(255, 255, 255, 0.42);
+  --glass-lens-fallback: rgba(248, 250, 252, 0.98);
+  --glass-rim-border: rgba(15, 23, 42, 0.12);
+  --glass-rim-highlight: rgba(255, 255, 255, 0.85);
+  --glass-rim-glow: rgba(255, 255, 255, 0.45);
+  --glass-rim-shadow: rgba(15, 23, 42, 0.08);
 }
 
 .dark {
@@ -120,6 +131,75 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  /* Liquid Glass Tokens (Dark Mode) */
+  --glass-frosted-bg: rgba(20, 20, 24, 0.74);
+  --glass-frosted-fallback: rgba(18, 18, 20, 0.97);
+  --glass-frosted-border: rgba(255, 255, 255, 0.12);
+  --glass-lens-bg: rgba(255, 255, 255, 0.08);
+  --glass-lens-fallback: rgba(24, 24, 28, 0.98);
+  --glass-rim-border: rgba(255, 255, 255, 0.16);
+  --glass-rim-highlight: rgba(255, 255, 255, 0.22);
+  --glass-rim-glow: rgba(255, 255, 255, 0.06);
+  --glass-rim-shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* Progressive "Clear + Frosted" Liquid Glass Utilities */
+@utility glass-frosted {
+  :where(&) {
+    background-color: var(--glass-frosted-bg);
+    border-color: var(--glass-frosted-border);
+  }
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-frosted-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-rim {
+  border-color: var(--glass-rim-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-rim-highlight),
+    inset 0 0 0 1px var(--glass-rim-glow),
+    0 12px 32px -12px var(--glass-rim-shadow);
+
+  @media (prefers-reduced-transparency: reduce) {
+    box-shadow: 0 8px 24px -12px var(--glass-rim-shadow);
+  }
+}
+
+@utility glass-lens {
+  :where(&) {
+    background-color: var(--glass-frosted-bg);
+  }
+  border-color: var(--glass-rim-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-rim-highlight),
+    inset 0 0 0 1px var(--glass-rim-glow),
+    0 12px 32px -10px var(--glass-rim-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+
+  @supports (backdrop-filter: url(#liquid-glass-refract)) {
+    :where(html[data-liquid-refract="true"]) & {
+      :where(&) {
+        background-color: var(--glass-lens-bg);
+      }
+      -webkit-backdrop-filter: url(#liquid-glass-refract) blur(3px) saturate(175%);
+      backdrop-filter: url(#liquid-glass-refract) blur(3px) saturate(175%);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-lens-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 8px 24px -12px var(--glass-rim-shadow);
+  }
 }
 
 @layer base {

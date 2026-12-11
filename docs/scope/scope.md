@@ -35,5 +35,5 @@ The following capabilities are already implemented in the repository and MUST re
 
 | Slice | Status | Branch | Spec | Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| **0001** | **Active** | `feat/liquid-glass-ui` | [0001-liquid-glass-ui.md](../specs/0001-liquid-glass-ui.md) | Progressive "Clear + Frosted" Liquid Glass UI: Tailwind v4 `@utility` glass tokens (`glass-frosted`, `glass-rim`, `glass-lens`), Chromium-scoped SVG `<feDisplacementMap>` edge-bending refraction, Light/Dark contrast parity, and `prefers-reduced-transparency` fallbacks across `Navbar`, `Hero`, `ProjectCard`, and `Chatbot`. |
+| **0001** | **Complete** | `feat/liquid-glass-ui` | [0001-liquid-glass-ui.md](../specs/0001-liquid-glass-ui.md) | Progressive "Clear + Frosted" Liquid Glass UI: Tailwind v4 `@utility` glass tokens (`glass-frosted`, `glass-rim`, `glass-lens`), Chromium-scoped SVG `<feDisplacementMap>` edge-bending refraction, Light/Dark contrast parity, and `prefers-reduced-transparency` fallbacks across `Navbar`, `Hero`, `ProjectCard`, and `Chatbot`. |
 | **0002** | **Queued** | `feat/about-coming-soon` | *Pending Slice 0001 approval & merge* | Interactive HUD "About" Coming-Soon Page: Wire the existing `Navbar.jsx` `About` navigation target (`#about` / `/about`) to a dedicated telemetry/HUD coming-soon experience reusing Slice 0001 glass tokens. |
