@@ -21,13 +21,13 @@ export default function TechStack() {
         {STACK.map((tech) => (
           <div 
             key={tech.name} 
-            className="aspect-[4/5] flex flex-col justify-between p-8 border-r border-b border-slate-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition-colors group relative overflow-hidden"
+            className="aspect-4/5 flex flex-col justify-between p-8 border-r border-b border-slate-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition-colors group relative overflow-hidden"
           >
              {/* Hover Glow Effect */}
              <div className="absolute inset-0 bg-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
              
              {/* SVG Icon - Centered vertically in top half */}
-             <div className="flex-grow flex items-center justify-start text-slate-400 group-hover:text-blue-600 transition-colors duration-300">
+             <div className="grow flex items-center justify-start text-slate-400 group-hover:text-blue-600 transition-colors duration-300">
                {tech.icon}
              </div>
              
