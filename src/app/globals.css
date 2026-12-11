@@ -88,15 +88,18 @@
   --sidebar-ring: oklch(0.708 0 0);
 
   /* Liquid Glass Tokens (Light Mode) */
-  --glass-frosted-bg: rgba(248, 250, 252, 0.78);
+  --ambient-backdrop:
+    radial-gradient(circle at 82% 14%, rgba(37, 99, 235, 0.08), transparent 42%),
+    radial-gradient(circle at 14% 78%, rgba(14, 165, 233, 0.06), transparent 46%);
+  --glass-frosted-bg: rgba(248, 250, 252, 0.8);
   --glass-frosted-fallback: rgba(248, 250, 252, 0.97);
-  --glass-frosted-border: rgba(15, 23, 42, 0.1);
-  --glass-lens-bg: rgba(255, 255, 255, 0.42);
+  --glass-frosted-border: rgba(15, 23, 42, 0.13);
+  --glass-lens-bg: rgba(255, 255, 255, 0.46);
   --glass-lens-fallback: rgba(248, 250, 252, 0.98);
-  --glass-rim-border: rgba(15, 23, 42, 0.12);
-  --glass-rim-highlight: rgba(255, 255, 255, 0.85);
-  --glass-rim-glow: rgba(255, 255, 255, 0.45);
-  --glass-rim-shadow: rgba(15, 23, 42, 0.08);
+  --glass-rim-border: rgba(15, 23, 42, 0.14);
+  --glass-rim-highlight: rgba(255, 255, 255, 0.9);
+  --glass-rim-glow: rgba(255, 255, 255, 0.52);
+  --glass-rim-shadow: rgba(15, 23, 42, 0.11);
 }
 
 .dark {
@@ -133,15 +136,18 @@
   --sidebar-ring: oklch(0.556 0 0);
 
   /* Liquid Glass Tokens (Dark Mode) */
-  --glass-frosted-bg: rgba(20, 20, 24, 0.74);
+  --ambient-backdrop:
+    radial-gradient(circle at 82% 14%, rgba(37, 99, 235, 0.13), transparent 44%),
+    radial-gradient(circle at 14% 78%, rgba(56, 189, 248, 0.06), transparent 48%);
+  --glass-frosted-bg: rgba(24, 24, 30, 0.72);
   --glass-frosted-fallback: rgba(18, 18, 20, 0.97);
-  --glass-frosted-border: rgba(255, 255, 255, 0.12);
-  --glass-lens-bg: rgba(255, 255, 255, 0.08);
+  --glass-frosted-border: rgba(255, 255, 255, 0.14);
+  --glass-lens-bg: rgba(255, 255, 255, 0.09);
   --glass-lens-fallback: rgba(24, 24, 28, 0.98);
-  --glass-rim-border: rgba(255, 255, 255, 0.16);
-  --glass-rim-highlight: rgba(255, 255, 255, 0.22);
-  --glass-rim-glow: rgba(255, 255, 255, 0.06);
-  --glass-rim-shadow: rgba(0, 0, 0, 0.45);
+  --glass-rim-border: rgba(255, 255, 255, 0.18);
+  --glass-rim-highlight: rgba(255, 255, 255, 0.25);
+  --glass-rim-glow: rgba(255, 255, 255, 0.07);
+  --glass-rim-shadow: rgba(0, 0, 0, 0.5);
 }
 
 /* Progressive "Clear + Frosted" Liquid Glass Utilities */

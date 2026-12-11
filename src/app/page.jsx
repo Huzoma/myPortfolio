@@ -104,10 +104,12 @@ export default function Home() {
   return (
     <main className={`min-h-screen transition-colors duration-200 ease-linear font-sans selection:bg-blue-600 selection:text-white ${darkMode ? 'dark bg-[#121212] text-white' : 'bg-slate-50 text-slate-900'}`}>
       
-      {/* Background Grid */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05]" 
-           style={{ backgroundImage: `linear-gradient(90deg, currentColor 1px, transparent 1px), linear-gradient(currentColor 1px, transparent 1px)`, backgroundSize: '40px 40px' }}>
-      </div>
+      {/* Subtle Ambient Depth (replaces background grid) */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none"
+        style={{ backgroundImage: 'var(--ambient-backdrop)' }}
+      />
 
       <Navbar 
         toggleTheme={toggleTheme} 

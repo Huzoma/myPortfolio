@@ -58,8 +58,7 @@ export default function Hero() {
       </div>
 
       {/* Right Image Column (Hidden on small screens) */}
-      <div className="hidden lg:flex relative bg-slate-100 dark:bg-[#0f0f0f] p-12 lg:p-20 items-center justify-center border-t lg:border-t-0 border-slate-200 dark:border-white/10 overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: `linear-gradient(90deg, currentColor 1px, transparent 1px), linear-gradient(currentColor 1px, transparent 1px)`, backgroundSize: '20px 20px' }}></div>
+      <div className="hidden lg:flex relative bg-linear-to-br from-slate-100 via-slate-100 to-blue-50/70 dark:from-[#0f0f0f] dark:via-[#111318] dark:to-[#0d1526] p-12 lg:p-20 items-center justify-center border-t lg:border-t-0 border-slate-200 dark:border-white/10 overflow-hidden">
           
           <div className="relative w-full aspect-square max-w-lg border glass-rim bg-slate-200 dark:bg-[#1a1a1a] overflow-hidden group">
               <div className="absolute -top -left-px bg-blue-600 text-white text-[10px] font-bold px-3 py-1 tracking-widest z-10 font-mono">
