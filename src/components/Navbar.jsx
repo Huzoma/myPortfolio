@@ -8,11 +8,24 @@ import { Menu, X, Moon, Sun } from 'lucide-react';
   - Handles mobile menu toggling and theme switching.
 */
 
-export default function Navbar({ toggleTheme, darkMode, onBack, selectedProject }) {
+export default function Navbar({ toggleTheme, darkMode, onBack, onOpenAbout, showAbout, selectedProject }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleNavClick = () => {
-    if (selectedProject) onBack();
+  const handleNavClick = (e, item) => {
+    if (item === 'About') {
+      e.preventDefault();
+      onOpenAbout?.();
+      setIsMenuOpen(false);
+      return;
+    }
+    if (selectedProject || showAbout) {
+      e.preventDefault();
+      onBack();
+      const targetId = item.toLowerCase();
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
     setIsMenuOpen(false);
   };
 
@@ -40,13 +53,18 @@ export default function Navbar({ toggleTheme, darkMode, onBack, selectedProject 
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="flex items-center px-8 border-l border-slate-200 dark:border-white/10 text-xs font-bold tracking-widest uppercase hover:bg-blue-600/10 hover:text-blue-600 transition-colors font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+                  onClick={(e) => handleNavClick(e, item)}
+                  aria-current={item === 'About' && showAbout ? 'page' : undefined}
+                  className={`flex items-center px-8 border-l border-slate-200 dark:border-white/10 text-xs font-bold tracking-widest uppercase hover:bg-blue-600/10 hover:text-blue-600 transition-colors font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${
+                    item === 'About' && showAbout ? 'text-blue-600 dark:text-blue-400 bg-blue-600/10' : ''
+                  }`}
                 >
                   {item}
                 </a>
             ))}
             <a
               href="#contact"
+              onClick={(e) => handleNavClick(e, 'Contact')}
               className="flex items-center px-8 border-l border-slate-200 dark:border-white/10 text-xs font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-colors font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
             >
               Contact
@@ -89,9 +107,12 @@ export default function Navbar({ toggleTheme, darkMode, onBack, selectedProject 
           {['About', 'Work', 'Stack', 'Contact'].map((item) => (
             <a
               key={item}
-              href={!selectedProject ? `#${item.toLowerCase()}` : '#'}
-              onClick={handleNavClick}
-              className="py-6 px-8 border-b border-slate-200/80 dark:border-white/10 text-xl font-bold uppercase tracking-tighter hover:text-blue-600 hover:pl-10 transition-all font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+              href={`#${item.toLowerCase()}`}
+              onClick={(e) => handleNavClick(e, item)}
+              aria-current={item === 'About' && showAbout ? 'page' : undefined}
+              className={`py-6 px-8 border-b border-slate-200/80 dark:border-white/10 text-xl font-bold uppercase tracking-tighter hover:text-blue-600 hover:pl-10 transition-all font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${
+                item === 'About' && showAbout ? 'text-blue-600 dark:text-blue-400' : ''
+              }`}
             >
               {item}
             </a>

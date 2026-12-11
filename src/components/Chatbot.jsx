@@ -35,6 +35,13 @@ export default function Chatbot() {
     }
   }, [isOpen, messages, pendingMessage]);
 
+  // Allow HUD modules (e.g., AboutComingSoon) to open the Co-Pilot drawer
+  useEffect(() => {
+    const handleOpenChatbot = () => setIsOpen(true);
+    window.addEventListener('uzo:open-chatbot', handleOpenChatbot);
+    return () => window.removeEventListener('uzo:open-chatbot', handleOpenChatbot);
+  }, []);
+
   const handleSend = async (textToSend) => {
     const text = (textToSend ?? input).trim();
     if (!text || requestPendingRef.current) return;

@@ -8,6 +8,7 @@ import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ProjectDetail from '@/components/ProjectDetails';
+import AboutComingSoon from '@/components/AboutComingSoon';
 
 // IMPORT THE NEW FETCHER
 import { fetchGitHubProjects } from '@/lib/github';
@@ -15,6 +16,7 @@ import { fetchGitHubProjects } from '@/lib/github';
 export default function Home() {
   const [darkMode, setDarkMode] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showAbout, setShowAbout] = useState(false);
   
   // NEW STATE VARIABLES
   const [projects, setProjects] = useState([]); // Holds the data
@@ -30,6 +32,19 @@ export default function Home() {
     }
   }, [darkMode]);
 
+  // Sync #about URL hash on mount and hashchange
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === '#about') {
+        setSelectedProject(null);
+        setShowAbout(true);
+      }
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
+
   // NEW: LOAD DATA FROM GITHUB
   useEffect(() => {
     async function loadProjects() {
@@ -44,8 +59,41 @@ export default function Home() {
   }, []);
 
   // Handlers
-  const handleProjectSelect = (project) => setSelectedProject(project);
-  const handleBack = () => setSelectedProject(null);
+  const clearAboutHash = () => {
+    if (typeof window !== 'undefined' && window.location.hash === '#about') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  const handleProjectSelect = (project) => {
+    setShowAbout(false);
+    clearAboutHash();
+    setSelectedProject(project);
+  };
+
+  const handleBack = () => {
+    setSelectedProject(null);
+    setShowAbout(false);
+    clearAboutHash();
+  };
+
+  const handleOpenAbout = () => {
+    setSelectedProject(null);
+    setShowAbout(true);
+    if (typeof window !== 'undefined' && window.location.hash !== '#about') {
+      window.history.replaceState(null, '', '#about');
+    }
+  };
+
+  const handleExploreWork = () => {
+    setSelectedProject(null);
+    setShowAbout(false);
+    clearAboutHash();
+    requestAnimationFrame(() => {
+      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  };
+
   const handleNextProject = (currentId) => {
     const currentIndex = projects.findIndex(p => p.id === currentId);
     const nextIndex = (currentIndex + 1) % projects.length;
@@ -65,6 +113,8 @@ export default function Home() {
         toggleTheme={toggleTheme} 
         darkMode={darkMode} 
         onBack={handleBack}
+        onOpenAbout={handleOpenAbout}
+        showAbout={showAbout}
         selectedProject={selectedProject}
       />
 
@@ -73,6 +123,11 @@ export default function Home() {
           project={selectedProject} 
           onClose={handleBack} 
           onNext={handleNextProject} 
+        />
+      ) : showAbout ? (
+        <AboutComingSoon
+          onClose={handleBack}
+          onExploreWork={handleExploreWork}
         />
       ) : (
         <>
