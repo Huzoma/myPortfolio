@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Mail, MapPin, Loader2, CheckCircle } from 'lucide-react';
+import { contactDetails } from '@/lib/contactDetails';
 
 export default function Contact() {
   const [status, setStatus] = useState(null); 
@@ -53,10 +54,10 @@ export default function Contact() {
                         </div>
                         {/* FIX 1: Added min-w-0 to allow text truncation/wrapping inside flex */}
                         <div className="min-w-0">
-                          <span className="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-neutral-500 block mb-1 font-mono">Email</span>
+                          <span className="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-neutral-400 block mb-1 font-mono">Email</span>
                           {/* FIX 2: Added break-all to force email to wrap if screen is too small */}
                           <span className="text-xl font-bold text-slate-900 dark:text-white font-sans break-all">
-                            uzomaiyke368@gmail.com
+                            {contactDetails.email}
                           </span>
                         </div>
                     </div>
@@ -67,8 +68,8 @@ export default function Contact() {
                           <MapPin size={24} />
                         </div>
                         <div className="min-w-0">
-                          <span className="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-neutral-500 block mb-1 font-mono">Base</span>
-                          <span className="text-xl font-bold text-slate-900 dark:text-white font-sans">Lagos, NG | Warri, NG</span>
+                          <span className="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-neutral-400 block mb-1 font-mono">Base</span>
+                          <span className="text-xl font-bold text-slate-900 dark:text-white font-sans">{contactDetails.base}</span>
                         </div>
                     </div>
                 </div>

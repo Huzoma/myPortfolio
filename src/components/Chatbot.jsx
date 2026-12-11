@@ -2,7 +2,7 @@
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send, RefreshCw, FileText, Sparkles } from 'lucide-react';
+import { MessageSquare, X, Send, RefreshCw, FileText } from 'lucide-react';
 
 const WELCOME_MESSAGE = {
   role: 'model',
@@ -34,13 +34,6 @@ export default function Chatbot() {
       messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [isOpen, messages, pendingMessage]);
-
-  // Allow HUD modules (e.g., AboutComingSoon) to open the Co-Pilot drawer
-  useEffect(() => {
-    const handleOpenChatbot = () => setIsOpen(true);
-    window.addEventListener('uzo:open-chatbot', handleOpenChatbot);
-    return () => window.removeEventListener('uzo:open-chatbot', handleOpenChatbot);
-  }, []);
 
   const handleSend = async (textToSend) => {
     const text = (textToSend ?? input).trim();
@@ -108,9 +101,11 @@ export default function Chatbot() {
           {/* Header */}
           <div className="p-4 border-b border-slate-200/80 dark:border-white/10 flex justify-between items-center bg-white/40 dark:bg-white/[0.04]">
             <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="w-8 h-8 rounded-full bg-blue-600/15 dark:bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                  <Sparkles size={16} className="motion-safe:animate-pulse" />
+              <div aria-hidden="true" className="relative shrink-0">
+                <div className="flex size-8 items-center justify-center border border-blue-600 bg-slate-100 text-blue-700 dark:border-blue-400 dark:bg-slate-900 dark:text-blue-400">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" focusable="false">
+                    <path d="M2 2h3v9l1 1h4l1-1V2h3v10l-3 3H5l-3-3z" />
+                  </svg>
                 </div>
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-slate-50 dark:border-[#141418]"></span>
               </div>

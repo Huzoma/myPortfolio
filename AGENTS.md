@@ -23,6 +23,7 @@ This file defines non-negotiable engineering, accessibility, and scope invariant
 - **No Unapproved Side Effects:** Do not write project artifacts outside the repository workspace, and do not modify environment secrets (`.env.local`) or unrelated configuration files.
 
 ## 4. Design Token & Accessibility Integrity
+- **UI Design Skill:** Read and apply [UI Craft and Design Principles](.agents/skills/ui-craft-and-design-principles/SKILL.md) before UI design, component refinement, or visual hierarchy work.
 - **Tailwind CSS v4 Tokens:** Define reusable glass and surface utilities via verified `@utility` directives and CSS custom properties in `src/app/globals.css` (which uses `@import "tailwindcss";`, `@theme inline`, and `@custom-variant dark (&:is(.dark *));`). Do NOT scatter ad-hoc inline `backdrop-filter` or SVG `filter` hacks across JSX components.
 - **WCAG AA Contrast:** Maintain at least `4.5:1` contrast for normal/mono body text and `3:1` for large headings and essential UI boundaries across both Light (`bg-slate-50`) and Dark (`bg-[#121212]`) themes.
 - **Reduced Transparency & Motion:** Every translucent or refractive surface MUST honor `@media (prefers-reduced-transparency: reduce)` with a high-opacity (`>= 95%`) fallback and `backdrop-filter: none`. Respect `prefers-reduced-motion: reduce` for animations and hover transforms.

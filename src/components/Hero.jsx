@@ -15,9 +15,9 @@ export default function Hero() {
       
       {/* Left Text Column */}
       <div className="p-8 lg:p-20 flex flex-col justify-center border-r border-slate-200 dark:border-white/10 relative">
-          <div className="inline-flex items-center border border-blue-600/35 bg-blue-600/12 dark:bg-blue-500/15 px-3 py-2 w-fit mb-8 glass-lens">
-            <div className="w-2 h-2 bg-blue-600 dark:bg-blue-400 mr-3 motion-safe:animate-pulse shadow-[0_0_8px_rgba(37,99,235,0.8)]"></div>
-            <span className="text-blue-700 dark:text-blue-300 text-[10px] font-bold tracking-widest uppercase font-mono">Available for hire</span>
+          <div className="mb-8 inline-flex w-fit items-center gap-2.5 border-y glass-frosted glass-rim px-3 py-1 font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-slate-200">
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-emerald-500 motion-safe:animate-pulse motion-safe:[animation-iteration-count:2]" />
+            Available for hire
           </div>
           
           <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tighter leading-[0.85] mb-8 font-sans">

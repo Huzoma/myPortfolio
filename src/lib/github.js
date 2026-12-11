@@ -69,6 +69,20 @@ function getServerGitHubHeaders() {
   return headers;
 }
 
+function getDeploymentUrl(value, sourceUrl) {
+  if (typeof value !== 'string') return null;
+
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    if (url.hostname === 'your-project.vercel.app') return null;
+    if (url.href.replace(/\/$/, '') === sourceUrl?.replace(/\/$/, '')) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
 function buildFallbackProjects() {
   const dbEntries = Object.entries(localDB || {});
   if (dbEntries.length > 0) {
@@ -92,7 +106,7 @@ function buildFallbackProjects() {
         status: narrative.status || 'Completed',
         links: {
           github: repoUrl,
-          live: repoUrl,
+          live: getDeploymentUrl(narrative.links?.live, repoUrl),
         },
         details: {
           role: narrative.role || 'Lead Developer',
@@ -119,8 +133,8 @@ function buildFallbackProjects() {
     description: item.summary || 'No description provided.',
     status: 'Completed',
     links: {
-      github: item.links?.github || `https://github.com/${GITHUB_USERNAME}`,
-      live: item.links?.live || item.links?.github || `https://github.com/${GITHUB_USERNAME}`,
+      github: item.links?.github === 'https://github.com/yourusername/project' ? null : item.links?.github || null,
+      live: getDeploymentUrl(item.links?.live, item.links?.github),
     },
     details: {
       role: item.details?.role || 'Lead Developer',
@@ -270,7 +284,7 @@ export async function getCachedProjectsPayload() {
           status: projectStatus,
           links: {
             github: repo.html_url,
-            live: repo.homepage || repo.html_url,
+            live: getDeploymentUrl(repo.homepage, repo.html_url),
           },
           details: {
             role: narrative.role || 'Lead Developer',

@@ -96,7 +96,8 @@ export default function Home() {
     setShowAbout(false);
     clearAboutHash();
     requestAnimationFrame(() => {
-      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('work')?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
     });
   };
 

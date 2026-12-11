@@ -1,12 +1,16 @@
 // src/lib/profile.js
 
+import { contactDetails } from './contactDetails';
+
 export const profileMarkdown = `# Professional Profile: Uzoma
 
 ## Contact Details
 - **Role**: Lead Frontend Engineer & Full Stack Developer
 - **Availability**: Open for hire (contract or full-time roles)
-- **Primary Website**: https://github.com/Huzoma
-- **LinkedIn**: https://linkedin.com/in/huzoma
+- **GitHub**: ${contactDetails.githubUrl}
+- **LinkedIn**: ${contactDetails.linkedInUrl}
+- **Email**: ${contactDetails.email}
+- **Base**: ${contactDetails.base}
 
 ## Core Philosophy
 I specialize in creating immersive digital experiences and high-performance engineering for the web. I convert complex customer and business requirements into clean, optimized, and responsive code.

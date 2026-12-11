@@ -27,7 +27,7 @@ The following capabilities are already implemented in the repository and MUST re
 
 5. **Theme & Contact Foundation**
    - **Files:** `src/app/layout.jsx`, `src/app/page.jsx`, `src/app/globals.css`, `src/components/Navbar.jsx`, `src/components/TechStack.jsx`, `src/components/Contact.jsx`, `src/components/Footer.jsx`
-   - **Behavior:** Class-based `.dark` theme toggle (`@custom-variant dark (&:is(.dark *));`), background architectural grid, 6-card `TechStack` grid, and Formspree-backed `Contact` form with submitting/success/error states.
+   - **Behavior:** Class-based `.dark` theme toggle (`@custom-variant dark (&:is(.dark *));`), ambient radial background depth, 6-card `TechStack` grid, and Formspree-backed `Contact` form with submitting/success/error states.
 
 ---
 
@@ -39,3 +39,4 @@ The following capabilities are already implemented in the repository and MUST re
 | **0002** | **Complete** | `feat/about-coming-soon` | [0002-about-coming-soon.md](../specs/0002-about-coming-soon.md) | Interactive HUD "About" Coming-Soon Page: Wire `Navbar.jsx` `About` navigation target (`#about`) to `AboutComingSoon.jsx` with `< RETURN` / `ESC` support, `[ RUN QUICK DIAGNOSTIC ]` telemetry cycler, escape actions (`< RETURN TO BASE`, `EXPLORE DEPLOYED WORK`, `ASK UZOMA'S CO-PILOT`), and Slice 0001 Liquid Glass styling. |
 | **0003** | **Complete** | `feat/remove-background-grid` | [0003-remove-background-grid.md](../specs/0003-remove-background-grid.md) | Background Grid Removal & Glass Depth Tuning: Remove repeating background grid overlays (`page.jsx`, `Hero.jsx`) while preserving subtle ambient radial depth and Light/Dark Liquid Glass separation. |
 | **0004** | **Complete** | `chore/resilient-github-modernize` | [0004-resilient-github-modernize.md](../specs/0004-resilient-github-modernize.md) | Resilient Server-Cached GitHub Boundary & Modernization: Route project fetching through `/api/projects` (`revalidate: 3600`) with three-tier local fallback (`portfolioDB.json` / `Data.js`), remove unused v3 `tailwind.config.js`, replace deprecated `next/image` `priority` with `preload`, and fix `ProjectDetails` `imageError` reset + hydration/accessibility diagnostics. |
+| **0005** | **In Review** | `chore/resilient-github-modernize` | [0005-ux-polish-and-cta-clarity.md](../specs/0005-ux-polish-and-cta-clarity.md) | Simplify About, add verified footer links, show Lagos as the base, refine the availability status and Co-Pilot mark, and surface project actions with an honest deployment state. |

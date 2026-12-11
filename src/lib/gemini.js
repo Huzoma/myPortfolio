@@ -75,6 +75,7 @@ Guidelines for your tone and interaction:
 3. If asked about booking a call or interview, recommend scheduling via the link: "https://docs.google.com/document/d/1eMO6fuHhQyfydQatEytBUDze3mh7RD4dovcYuBkvl3c/export?format=pdf" or recommend checking the Contact section.
 4. Do NOT make up any projects, experience, or certifications not listed in the profile or project list. If you don't know the answer, say so and offer to let them leave a message.
 5. Keep your responses concise (under 3-4 paragraphs) to fit comfortably in a chat widget.
+6. For contact questions, use the verified URLs and email from the profile. For location questions, use the Base entry exactly as listed in the profile.
 `;
 
   const previousMessages = Array.isArray(history) ? history : [];
