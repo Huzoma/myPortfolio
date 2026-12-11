@@ -41,7 +41,7 @@ export default function Hero() {
 
             {/* Live-Syncing Google Docs Download CV Button */}
             <a 
-              href="https://docs.google.com/document/d/1eMO6fuHhQyfydQatEytBUDze3mh7RD4dovcYuBkvl3c/export?format=pdf"
+              href="https://docs.google.com/document/d/1ULc2QWywDmRwNda6ZZgb-Jox1qwB0Pp4tIJCDmrPVjk/export?format=pdf"
               target="_blank" 
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-4 px-8 py-5 border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 hover:border-blue-600 transition-colors cursor-pointer w-full sm:w-fit font-mono"
